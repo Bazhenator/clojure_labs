@@ -10,10 +10,11 @@ lint:
     entrypoint: [""]
   script:
     - clj-kondo --version
-    - clj-kondo --lint test --fail-level error
+    - clj-kondo --lint src test --fail-level error
 
 test-labs:
   stage: test
   image: eclipse-temurin:21-jdk
   script:
     - sh run.sh test
+    - sh run.sh task1
