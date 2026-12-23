@@ -37,3 +37,5 @@ jobs:
         run: sh run.sh task3
       - name: Demo of lab 4
         run: sh run.sh task4
+      - name: Demo of lab 5
+        run: sh run.sh task5

@@ -10,6 +10,7 @@ Solutions to the lab assignments of the course *Functional Aspects of Data Proce
 | 2 | Generating strings with no equal adjacent characters (tail recursion and higher-order functions); infix expression → S-expression → `eval` | `src/labs/task2.clj` | `test/labs/task2_test.clj` |
 | 3 | Numerical integration with the trapezoidal rule: naive, memoized and lazy-sequence versions | `src/labs/task3.clj` | `test/labs/task3_test.clj` |
 | 4 | Infix arithmetic expressions: evaluation with variables via `eval` and an `infix` macro | `src/labs/task4.clj` | demo in `-main` |
+| 5 | Parallel `filter` with `future` and its lazy variant | `src/labs/task5.clj` | demo in `-main` |
 
 ## Results
 
@@ -21,7 +22,9 @@ Solutions to the lab assignments of the course *Functional Aspects of Data Proce
 
 **Lab 4.** One shared function `infix->prefix` converts infix lists to prefix forms. 4a wraps the form in a `let` built from the `bindings` map and evaluates it with `eval`, reporting missing variables. 4b is the `infix` macro that expands to the same form at compile time and works with local variables: `(macroexpand-1 '(infix (x + 4 * y - 5 / 2)))` → `(- (+ x (* 4 y)) (/ 5 2))`.
 
-## Running labs 1–4
+**Lab 5.** `parallel-filter` splits the input into blocks with `take`/`drop` and filters each block in its own `future`; `lazy-parallel-filter` keeps a bounded window of futures (one per CPU core) and works on infinite sequences. With a slow predicate (5 ms per element) on 4 cores: 2066 ms → 134 ms for 400 elements, and 1027 ms → 258 ms for the first 100 matches of `(range)`.
+
+## Running labs 1–5
 
 Only Java is required: Clojure is bundled in `lib/`.
 
@@ -30,6 +33,7 @@ sh run.sh task1   # demo of lab 1
 sh run.sh task2   # demo of lab 2
 sh run.sh task3   # demo of lab 3
 sh run.sh task4   # demo of lab 4
+sh run.sh task5   # demo of lab 5
 sh run.sh test    # tests of labs 1–3
 sh run.sh         # REPL
 ```
