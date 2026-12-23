@@ -9,6 +9,7 @@ case "$1" in
   task2) java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" clojure.main -m labs.task2 ;;
   task3) java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" clojure.main -m labs.task3 ;;
   task4) java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" clojure.main -m labs.task4 ;;
+  task5) java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" clojure.main -m labs.task5 ;;
   test)  java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" clojure.main -e "(require 'labs.task1-test 'labs.task2-test 'labs.task3-test) (let [r (clojure.test/run-tests 'labs.task1-test 'labs.task2-test 'labs.task3-test)] (System/exit (if (zero? (+ (:fail r) (:error r))) 0 1)))" ;;
   *)     java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" clojure.main ;;
 esac
