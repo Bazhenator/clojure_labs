@@ -11,6 +11,7 @@ Solutions to the lab assignments of the course *Functional Aspects of Data Proce
 | 3 | Numerical integration with the trapezoidal rule: naive, memoized and lazy-sequence versions | `src/labs/task3.clj` | `test/labs/task3_test.clj` |
 | 4 | Infix arithmetic expressions: evaluation with variables via `eval` and an `infix` macro | `src/labs/task4.clj` | demo in `-main` |
 | 5 | Parallel `filter` with `future` and its lazy variant | `src/labs/task5.clj` | demo in `-main` |
+| 6 | Concurrent flight booking with STM (`ref`, `dosync`, `alter`, `commute`) and property-based tests | `task6-flight-booking/` | `task6-flight-booking/test/` |
 
 ## Results
 
@@ -23,6 +24,8 @@ Solutions to the lab assignments of the course *Functional Aspects of Data Proce
 **Lab 4.** One shared function `infix->prefix` converts infix lists to prefix forms. 4a wraps the form in a `let` built from the `bindings` map and evaluates it with `eval`, reporting missing variables. 4b is the `infix` macro that expands to the same form at compile time and works with local variables: `(macroexpand-1 '(infix (x + 4 * y - 5 / 2)))` → `(- (+ x (* 4 y)) (/ 5 2))`.
 
 **Lab 5.** `parallel-filter` splits the input into blocks with `take`/`drop` and filters each block in its own `future`; `lazy-parallel-filter` keeps a bounded window of futures (one per CPU core) and works on infinite sequences. With a slow predicate (5 ms per element) on 4 cores: 2066 ms → 134 ms for 400 elements, and 1027 ms → 258 ms for the first 100 matches of `(range)`.
+
+**Lab 6.** Group flight booking on Clojure STM: one `ref` per segment, the snapshot, Dijkstra search and ticket decrement run in a single `dosync`. A `commute`-based variant relies on the ref validator and explicit retries. Both pass the same property-based tests (100 random series each) for result/request correspondence, route validity and per-segment ticket conservation; experiments compare attempts and retries of `alter` vs `commute` under different load.
 
 ## Running labs 1–5
 
@@ -41,3 +44,14 @@ sh run.sh         # REPL
 On Windows use `run.bat` instead of `sh run.sh`. With the Clojure CLI installed you can also run `clojure -M -m labs.task1`.
 
 Lecture notes for labs 1–2 (in Russian): [`docs/notes-labs-1-2.md`](docs/notes-labs-1-2.md).
+
+## Running lab 6
+
+Requires the Clojure CLI (on macOS: `brew install clojure/tools/clojure`).
+
+```sh
+cd task6-flight-booking
+clojure -M:test              # all tests (15 tests, 5 of them property-based with 100 series each)
+clojure -M:test a            # only part A (also b, c, or several: a c)
+clojure -M -m booking.core   # experiments: alter vs commute
+```
