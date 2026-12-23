@@ -9,6 +9,7 @@ Solutions to the lab assignments of the course *Functional Aspects of Data Proce
 | 1 | Mini λ-calculus interpreter: free variables, naive and capture-avoiding substitution | `src/labs/task1.clj` | `test/labs/task1_test.clj` |
 | 2 | Generating strings with no equal adjacent characters (tail recursion and higher-order functions); infix expression → S-expression → `eval` | `src/labs/task2.clj` | `test/labs/task2_test.clj` |
 | 3 | Numerical integration with the trapezoidal rule: naive, memoized and lazy-sequence versions | `src/labs/task3.clj` | `test/labs/task3_test.clj` |
+| 4 | Infix arithmetic expressions: evaluation with variables via `eval` and an `infix` macro | `src/labs/task4.clj` | demo in `-main` |
 
 ## Results
 
@@ -18,7 +19,9 @@ Solutions to the lab assignments of the course *Functional Aspects of Data Proce
 
 **Lab 3.** Trapezoidal rule for F(x) = ∫₀ˣ f(t) dt in three versions: naive, memoized sums at grid nodes, and a lazy infinite sequence of partial sums. Off-grid x is handled by adding the remainder trapezoid, so the method stays second order. For 100 calls of F while plotting, `f` is called 101 200 times naively vs about 2 200 times with memoization or laziness.
 
-## Running labs 1–3
+**Lab 4.** One shared function `infix->prefix` converts infix lists to prefix forms. 4a wraps the form in a `let` built from the `bindings` map and evaluates it with `eval`, reporting missing variables. 4b is the `infix` macro that expands to the same form at compile time and works with local variables: `(macroexpand-1 '(infix (x + 4 * y - 5 / 2)))` → `(- (+ x (* 4 y)) (/ 5 2))`.
+
+## Running labs 1–4
 
 Only Java is required: Clojure is bundled in `lib/`.
 
@@ -26,6 +29,7 @@ Only Java is required: Clojure is bundled in `lib/`.
 sh run.sh task1   # demo of lab 1
 sh run.sh task2   # demo of lab 2
 sh run.sh task3   # demo of lab 3
+sh run.sh task4   # demo of lab 4
 sh run.sh test    # tests of labs 1–3
 sh run.sh         # REPL
 ```
