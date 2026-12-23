@@ -31,3 +31,5 @@ jobs:
         run: sh run.sh test
       - name: Demo of lab 1
         run: sh run.sh task1
+      - name: Demo of lab 2
+        run: sh run.sh task2
