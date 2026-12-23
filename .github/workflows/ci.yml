@@ -15,7 +15,7 @@ jobs:
       - name: clj-kondo
         run: >
           docker run --rm -v "$PWD":/src -w /src cljkondo/clj-kondo:2026.12.07
-          clj-kondo --lint src test --fail-level error
+          clj-kondo --lint src test task6-flight-booking/src task6-flight-booking/test --fail-level error
 
   test:
     name: Tests and demos (labs 1-5)
@@ -39,3 +39,23 @@ jobs:
         run: sh run.sh task4
       - name: Demo of lab 5
         run: sh run.sh task5
+
+  test-task6:
+    name: Tests and experiments (lab 6)
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: m2-${{ hashFiles('task6-flight-booking/deps.edn') }}
+      - name: Tests
+        run: >
+          docker run --rm -v "$PWD":/w -v "$HOME/.m2":/root/.m2 -w /w/task6-flight-booking
+          clojure:temurin-21-tools-deps clojure -M:test
+      - name: Experiments (alter vs commute)
+        run: >
+          docker run --rm -v "$PWD":/w -v "$HOME/.m2":/root/.m2 -w /w/task6-flight-booking
+          clojure:temurin-21-tools-deps clojure -M -m booking.core
